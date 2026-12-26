@@ -45,7 +45,7 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER
         }, match())
         root.addView(TextView(this).apply {
-            text = "CHESS ARROWS  ·  VERSION 2"
+            text = "CHESS ARROWS  ·  VERSION 3"
             textSize = 12f
             letterSpacing = .18f
             setTextColor(green)
