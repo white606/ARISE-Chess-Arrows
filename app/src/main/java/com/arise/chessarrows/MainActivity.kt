@@ -58,7 +58,7 @@ class MainActivity : Activity() {
             if (!Settings.canDrawOverlays(this)) {
                 startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
             } else {
-                startService(Intent(this, OverlayService::class.java))
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(Intent(this, OverlayService::class.java)) else startService(Intent(this, OverlayService::class.java))
                 finish()
             }
         }
