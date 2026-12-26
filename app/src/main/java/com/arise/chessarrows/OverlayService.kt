@@ -100,15 +100,23 @@ class OverlayService : Service() {
                 "CURVE" -> DrawLayer.Shape.CURVE
                 else -> DrawLayer.Shape.STRAIGHT
             }
-            collapse()
+            setDrawing(true)
         }
         addToolRow("CIRCLE", "UNDO", "CLEAR") { choice ->
             when(choice) {
-                "CIRCLE" -> drawing.shape = DrawLayer.Shape.CIRCLE
-                "UNDO" -> drawing.undo()
-                "CLEAR" -> drawing.clear()
+                "CIRCLE" -> {
+                    drawing.shape = DrawLayer.Shape.CIRCLE
+                    setDrawing(true)
+                }
+                "UNDO" -> {
+                    drawing.undo()
+                    collapse()
+                }
+                "CLEAR" -> {
+                    drawing.clear()
+                    collapse()
+                }
             }
-            collapse()
         }
         addToolRow("GREEN", "RED", "BLUE", "YELLOW") { choice ->
             drawing.strokeColor = when(choice) {
@@ -117,7 +125,7 @@ class OverlayService : Service() {
                 "YELLOW" -> Color.rgb(255, 207, 74)
                 else -> accent
             }
-            collapse()
+            setDrawing(true)
         }
         addToolRow("DRAW", "PASS", "HIDE") { choice ->
             when(choice) {
@@ -304,9 +312,9 @@ private class DrawLayer(context: Context) : View(context) {
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
         when(event.action) {
-            MotionEvent.ACTION_DOWN -> { active=Mark(event.rawX,event.rawY,event.rawX,event.rawY,strokeColor,shape); invalidate(); return true }
-            MotionEvent.ACTION_MOVE -> { active=active?.copy(x2=event.rawX,y2=event.rawY); invalidate(); return true }
-            MotionEvent.ACTION_UP -> { active?.let { marks.add(it.copy(x2=event.rawX,y2=event.rawY)) }; active=null; invalidate(); return true }
+            MotionEvent.ACTION_DOWN -> { active=Mark(event.x,event.y,event.x,event.y,strokeColor,shape); invalidate(); return true }
+            MotionEvent.ACTION_MOVE -> { active=active?.copy(x2=event.x,y2=event.y); invalidate(); return true }
+            MotionEvent.ACTION_UP -> { active?.let { marks.add(it.copy(x2=event.x,y2=event.y)) }; active=null; invalidate(); return true }
             MotionEvent.ACTION_CANCEL -> { active=null; invalidate(); return true }
         }
         return true
